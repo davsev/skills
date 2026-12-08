@@ -1,6 +1,6 @@
 ---
 name: stickman-video
-description: Build this channel's Tarantino-style true-story videos in Remotion: 2D cartoon stickmen (big white heads, expressive faces, suits) acting inside a 3D world, cut fast against real archival photos, slammed text, reconstructed newspapers and chapter cards, timed word by word to an AI voiceover. Makes both the long 16:9 episode and the 1-minute vertical 9:16 Short with burned-in captions, then writes titles and descriptions and publishes them to the Weirdly True YouTube channel. Use whenever the user wants to turn a script or case from this channel into a video, make a Short or a 1-minute version of a story, redo a "boring" video with more action, asks for "a video like Garry Hoy" / "like the last two", or wants to upload or publish a finished video to the channel, even if they don't say Remotion or stickman.
+description: Build this channel's Tarantino-style true-story videos in Remotion: 2D cartoon stickmen (big white heads, expressive faces, suits) acting inside a 3D world, cut fast against real archival photos, slammed text, reconstructed newspapers and chapter cards, timed word by word to an AI voiceover. Makes both the long 16:9 episode and the 1-minute vertical 9:16 Short with burned-in captions, then creates a custom thumbnail for each upload, writes titles and descriptions, and publishes them to the Weirdly True YouTube channel. Use whenever the user wants to turn a script or case from this channel into a video, make a Short or a 1-minute version of a story, redo a "boring" video with more action, asks for "a video like Garry Hoy" / "like the last two", or wants to upload or publish a finished video to the channel, even if they don't say Remotion or stickman.
 ---
 
 # Stickman-in-3D story videos
@@ -73,10 +73,11 @@ cd remotion-video && npx remotion render <CompId> out/<CompId>.mp4 --log=error -
 
 Check the result with `ffprobe` (size, duration, audio stream). Files over 30 MB can't be sent to the user's phone, so tell them it's only in the desktop app.
 
-### 6. Titles, description, publish
+### 6. Titles, description, thumbnails, publish
 
 Follow `references/publish.md`. In short:
 - Write 3 title options per video (under ~60 characters, natural, a question without the answer), give your pick, and let the user choose. Descriptions open with two hook lines and end with the photo credits.
+- Create, check, and attach a separate custom thumbnail for the long video and for the Short. Follow `references/publish.md` for aspect ratios, draft setup, and verification.
 - Upload with `vidiq_video_upload` (localFile), draft with `vidiq_social_post_draft_create`, ask the user for visibility (public, unlisted or scheduled), and show them the full draft.
 - Publish only after an explicit yes on that exact draft, then poll `vidiq_social_post_status` and give them the links.
 - Free plan: 3 uploads a day. Paid vidIQ tools may be out of credits: if so, don't retry, judge titles yourself.
