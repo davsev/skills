@@ -24,6 +24,8 @@ The first Garry Hoy video was static scenes over good narration, and the user ca
 
 Keep all of those. The narration drives everything; the picture serves it.
 
+Since the molasses flood (Dec 2026) the user also requires richer, higher-quality backgrounds, animals that look real, and a distinct look for every character. Read `references/visual-quality.md` before building sets, animals or the cast.
+
 ## Workflow
 
 ### 1. Script and voice
@@ -41,7 +43,7 @@ Real photos make it feel true. Get them from Wikimedia Commons (public domain or
 
 1. Copy `src/hoyt/` to `src/<case>/` (or share `Stickman.tsx`, `World.tsx`, `Shots2D.tsx` from `hoyt/` and copy only `action.ts`, `shots.tsx` and the composition file).
 2. Rewrite `action.ts`: the hero's look, the cast and their looks, and the action timeline (where people stand, move, react) on the narration clock.
-3. Adapt the sets in `World.tsx` to the story's places (the room, the tower, a fall set, a plain colored "void" for symbolic scenes).
+3. Following `references/visual-quality.md`, adapt the sets in `World.tsx` to the story's places (the room, the tower, a fall set, a plain colored "void" for symbolic scenes).
 4. Write the shot list in `shots.tsx`: one entry per cut, `at` = the second of the word that triggers it.
 5. Register the composition in `src/Root.tsx`: long at 1920x1080 30fps, Short at 1080x1920 30fps; duration = audio length rounded up.
 6. Run `npx tsc --noEmit` from `remotion-video/`.
