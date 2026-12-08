@@ -66,7 +66,7 @@ About one frame per second. Rebundle after code changes. Fonts are served from `
 Only when the user asks. Run renders in the background (the long one takes about 20 minutes), one at a time:
 
 ```bash
-cd remotion-video && npx remotion render <CompId> out/<CompId>.mp4 --log=error
+cd remotion-video && npx remotion render <CompId> out/<CompId>.mp4 --log=error --timeout=120000
 ```
 
 Check the result with `ffprobe` (size, duration, audio stream). Files over 30 MB can't be sent to the user's phone, so tell them it's only in the desktop app.
