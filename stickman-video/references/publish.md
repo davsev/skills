@@ -9,12 +9,19 @@
 - vidIQ listed the handle as @weirdlytruefiles in Dec 2026; the channel ID is what counts.
 - To link a Short to its long video: publish the long one first, then put its URL on the Short description's second line ("Full story: <url>"). vidIQ cannot post a new top-level comment (only replies), so a pinned comment is the user's to add in YouTube Studio.
 
+## Custom thumbnails
+
+- Create and save a separate cover for every long video (16:9) and Short (9:16) as JPG or PNG. Render a composed Remotion still or assemble existing episode art on the free plan; do not pay for generation or scoring. Check the image at phone size: one clear subject, readable text if used, and no gore, invented evidence, misleading imagery, or unlicensed assets.
+- Import each image with `vidiq_upload_image` (or reuse its existing vidIQ image ID) and set the matching YouTube draft's `thumbnailImageId` when supported. Include the exact image in the draft shown for approval.
+- If vidIQ cannot apply the image, use [YouTube Studio on desktop](https://support.google.com/youtube/answer/72431?hl=en) if the verified channel exposes custom thumbnail upload for that video. If the Short only offers frame selection, choose an approved frame from the Short and log that fallback. If phone verification or a missing control blocks the thumbnail, keep the file and report the blocker instead of silently accepting the default.
+- After upload, confirm the chosen cover on each video's YouTube Studio details page or via reliable readback. Record the local image path and applied or pending status in `production-log.md`. Do not mark the case complete while either cover is pending.
+
 ## Flow (vidIQ tools)
 
 1. `vidiq_social_account_list` with platform YOUTUBE: find the channel and check `canPublish`. If it's empty, call `vidiq_connect_youtube_channel`, give the user the link, and tell them to tick every permission box on Google's screen.
 2. `vidiq_video_upload` with `localFile` (absolute path, exact byte size from `wc -c`, `video/mp4`). It returns a shell command: run it exactly as given (the 200 MB long video takes a few minutes), then call `vidiq_video_upload` with the `uploadId` until the status is `ready`.
 3. `vidiq_social_post_draft_create`: one draft per video (long and Short are separate posts). Set `title`, `text` (the description), `tags`, `categoryId` 27 (Education), and `privacyStatus` **only as the user chose**: public, unlisted, or scheduled with `publishAt`. Never pick visibility yourself.
-4. Show the user the full draft (account, title, description, tags, visibility, time, cost) and wait for an explicit yes. The request to "upload" isn't approval of text you wrote. To change something, use `vidiq_social_post_draft_update` on the same postId; that gives a new revision, which needs a new yes.
+4. Show the user the full draft (account, title, description, tags, thumbnail, visibility, time, cost) and wait for an explicit yes. The request to "upload" isn't approval of text you wrote. To change something, use `vidiq_social_post_draft_update` on the same postId; that gives a new revision, which needs a new yes.
 5. `vidiq_social_post_publish` with the postId and the latest revision.
 6. `vidiq_social_post_status` every ~10 seconds until `completed`, then give the user the `postUrl`s.
 7. Afterward, suggest linking the Short to the full video in YouTube Studio ("Related video"). The API can't do it.
