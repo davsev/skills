@@ -10,6 +10,7 @@ Agent skills for Claude Code. Run `./install.sh` to symlink skills into `~/.clau
 | `terse` | Ultra-compressed responses (lite/full/ultra) |
 | `value` | Spec-driven development focused on user value |
 | `whatsapp-archive-tracker` | Scan archived WhatsApp groups, sync admins to Google Sheets by phone number, and check outreach status |
+| `stickman-video` | Tarantino-style stickman true-story videos in Remotion (long 16:9 + vertical Short), plus YouTube publishing via vidIQ |
 
 ### Value framework
 
