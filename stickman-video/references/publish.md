@@ -6,6 +6,7 @@
 - Until the user saves the rename in YouTube Studio, vidIQ may still list it under its old name (MetalMusic, @metalmusic4922). Check the ID, not the name. If the name still looks old, tell the user before posting.
 - Already published: Garry Hoy long (https://www.youtube.com/watch?v=RaXJHhAivek) and Short (https://www.youtube.com/watch?v=IxDaxTDLpEk), December 2026.
 - Cactus (David Grundman) long "He Shot a Cactus. The Cactus Won." (https://www.youtube.com/watch?v=IjYwo4oTo40) and Short "Why you never shoot a saguaro" (https://www.youtube.com/watch?v=4ROsq-HJgoM), 7 Dec 2026.
+- Molasses Flood long "A Wave of Syrup Killed 21 People. Nobody Looked Up." (https://www.youtube.com/watch?v=sDQhzllz02g) and Short "Killed by molasses" (https://www.youtube.com/watch?v=mhOc70CllX8), 9 Dec 2026.
 - vidIQ listed the handle as @weirdlytruefiles in Dec 2026; the channel ID is what counts.
 - To link a Short to its long video: publish the long one first, then put its URL on the Short description's second line ("Full story: <url>"). vidIQ cannot post a new top-level comment (only replies), so a pinned comment is the user's to add in YouTube Studio.
 
